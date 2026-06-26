@@ -27,4 +27,6 @@ urlpatterns = [
     path( 'api/token/refresh/', TokenRefreshView.as_view()),
 
     path( 'api/',include('employee.urls')),
+    
+     path('api/', include('adminregister.urls')),
 ]

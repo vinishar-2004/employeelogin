@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Search</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .search-box{
+            margin-bottom:20px;
+        }
+
+        .search-box input{
+            width:300px;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        .search-box button{
+            padding:10px 15px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .search-box button:hover{
+            background:#0056b3;
+        }
+
+        .employee-card{
+            background:white;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:10px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .employee-card h3{
+            margin-top:0;
+            color:#333;
+        }
+
+        .employee-card p{
+            margin:5px 0;
+        }
+
+        .not-found{
+            color:red;
+            margin-top:20px;
+            font-weight:bold;
+        }
+
+        .pagination{
+            margin-top:30px;
+            text-align:center;
+        }
+
+        .pagination a{
+            display:inline-block;
+            padding:8px 15px;
+            margin:5px;
+            text-decoration:none;
+            background:#007bff;
+            color:white;
+            border-radius:5px;
+        }
+
+        .pagination a:hover{
+            background:#0056b3;
+        }
+
+        .pagination span{
+            font-weight:bold;
+            margin:0 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Employee Search</h2>
+
+<form method="GET" class="search-box">
+
+    <input
+        type="text"
+        name="search"
+        value="{{ search }}"
+        placeholder="Search Employee By Name">
+
+    <button type="submit">Search</button>
+
+</form>
+
+
+{% for employee in employees %}
+
+<div class="employee-card">
+
+    <h3>{{ employee.name }}</h3>
+
+    <p>
+        <strong>Email:</strong>
+        {{ employee.email }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ employee.phone }}
+    </p>
+
+    <p>
+        <strong>Designation:</strong>
+        {{ employee.designation }}
+    </p>
+
+    <p>
+        <strong>Department:</strong>
+        {{ employee.department }}
+    </p>
+
+</div>
+
+{% empty %}
+
+<p class="not-found">
+    No Employee Found.
+</p>
+
+{% endfor %}
+
+
+<div class="pagination">
+
+    {% if employees.has_previous %}
+
+        <a href="?page=1&search={{ search }}">
+            First
+        </a>
+
+        <a href="?page={{ employees.previous_page_number }}&search={{ search }}">
+            Previous
+        </a>
+
+    {% endif %}
+
+
+    <span>
+
+        Page {{ employees.number }}
+
+        of
+
+        {{ employees.paginator.num_pages }}
+
+    </span>
+
+
+    {% if employees.has_next %}
+
+        <a href="?page={{ employees.next_page_number }}&search={{ search }}">
+            Next
+        </a>
+
+        <a href="?page={{ employees.paginator.num_pages }}&search={{ search }}">
+            Last
+        </a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
